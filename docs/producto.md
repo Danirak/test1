@@ -94,12 +94,19 @@ Página para computador y proyector que explica la app y la muestra funcionando.
 
 | # | Sección | Contenido |
 |---|---|---|
-| 1 | Portada | Kicker "La tira para probar perfumes", título *Prueba tu día antes de perfumarte*, bajada, botones "Probar la demo" (baja a la sección 3) y "Abrir en tu celular" (`/app.html`), QR a `/app.html`. A la derecha, un marco de celular con `<iframe src="/app.html?demo=1&vista=inicio&embed=1">` y la tira de papel decorativa |
+| 1 | Portada | Kicker "La tira para probar perfumes", título *Prueba tu día antes de perfumarte*, bajada y la **tarjeta de acceso**: QR grande (≥150 px), "Pruébala ahora en tu celular", botón grande "Abrir mouillette →" y la URL corta. Todo visible sin hacer scroll en 1440×900. A la derecha, un marco de celular con `<iframe src="/app.html?demo=1&vista=inicio&embed=1">` y la tira de papel decorativa |
 | 2 | Cómo funciona | 3 tarjetas: Tu colección → Tu momento → Tu perfume de hoy (con los 3 niveles) |
 | 3 | Demo en vivo | A la izquierda los 4 escenarios como botones; al centro el celular con `<iframe src="/app.html?demo=N&vista=parahoy&embed=1">`; a la derecha el desglose T, F, S, I, P, H y el total del ganador, calculado con el mismo motor (`src/motor/`) |
 | 4 | El motor | Las 6 reglas en tarjetas y la fórmula `T + F + S + I + P − H`, con "De 0 a 100 · Ideal desde 75 · Bajo 40 no se muestra" |
 | 5 | Catálogo | Cifras (70 perfumes, 174 notas, 20 relaciones original–dupe, 11 situaciones) leídas de Supabase, vitrina de 6 frascos y los íconos de notas |
 | 6 | Cierre | "Llévala en tu bolsillo.", QR grande a `/app.html` y el stack (React + TypeScript, Supabase, Open-Meteo, PWA, Vercel) |
+
+**Acceso siempre a la vista** (lo más importante de la landing: que la gente entre rápido sin perderse):
+
+- La tarjeta de acceso de la portada es lo más visible de la primera pantalla: borde ciruela, sombra, QR grande y botón grande.
+- Menú superior **fijo** (sticky) con el botón "Abrir la app" siempre visible.
+- **Acceso flotante** abajo a la derecha (QR ~90 px + "Ábrela en tu celular"), que aparece al salir de la portada y se esconde en el cierre, donde ya hay un QR grande.
+- En celular, el botón "Abrir mouillette" va primero, de ancho completo; el QR se oculta (no sirve escanearlo desde el mismo teléfono).
 
 - El QR se genera en el navegador con la URL real (`location.origin + '/app.html'`), con una librería pequeña como `qrcode`.
 - Menú superior con anclas a las secciones y botón "Abrir la app".

@@ -18,8 +18,10 @@ Guía para la persona (no para Copilot). Cada tarea tiene su prompt listo para c
 3. Copilot propone cambios y comandos de terminal: revisa y acepta (**Allow** / **Keep**).
 4. Prueba: `npm run dev` y mira `http://localhost:5173`; corre `npm test` cuando haya pruebas.
 5. Si algo no queda bien, usa los prompts de corrección del final.
-6. Commit y push con `Cierra #N` en el mensaje, así GitHub cierra la issue: por ejemplo `git commit -am "Agrega motor de puntaje. Cierra #4"` y `git push`.
-7. Revisa que Vercel despliegue sin errores.
+6. **Commit y push seguido:** cada vez que algo funcione, aunque la tarea no esté terminada (`git add -A && git commit -m "Agrega widget" && git push`). Así Vercel despliega a cada rato y siempre tienes una versión que mostrar si se acaba el tiempo. El último commit de cada tarea lleva `Cierra #N`, por ejemplo `git commit -m "Agrega motor de puntaje. Cierra #4"`.
+7. Revisa que Vercel despliegue sin errores. Si un deploy falla, arréglalo antes de seguir.
+
+Atajo: puedes pedirle a Copilot al final de cada paso: `Haz commit y push de lo que llevamos con un mensaje corto en español.`
 
 ---
 

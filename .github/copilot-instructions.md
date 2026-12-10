@@ -94,6 +94,7 @@ Nombres de perfume y títulos en serif (Cormorant Garamond o Georgia); el resto 
 
 ## Cómo trabajar
 
-- Trabaja una issue a la vez. Al terminar: `npm run build` y `npm test` deben pasar.
+- Trabaja una issue a la vez, en pasos chicos. **Haz commit y push cada vez que algo funcione** (no solo al cerrar la issue): así Vercel despliega seguido y siempre hay una versión que se puede mostrar.
+- Antes de cada push: `npm run build` (y `npm test` cuando haya pruebas) deben pasar.
 - Commits cortos en español, en imperativo: `Agrega motor de puntaje`.
 - Si algo de la issue contradice los documentos de `docs/`, manda `docs/` y avísalo.
