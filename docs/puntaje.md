@@ -61,7 +61,7 @@ export const PARAMETROS = {
 - **Puede servir**: 40 a 59,99.
 - **Bajo 40 no se muestra nunca**, aunque sea el único perfume.
 
-Se muestra con un decimal (`95,7`). El cálculo interno no se redondea.
+Se muestra con un decimal y coma decimal, redondeando hacia arriba los ,x5: `Math.round(total * 10 + 1e-9) / 10` (95,65 → `95,7`; 86,05 → `86,1`). El cálculo interno no se redondea.
 
 ## Situaciones por defecto de cada franja
 
