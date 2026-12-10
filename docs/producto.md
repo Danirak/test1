@@ -8,7 +8,8 @@
 
 ## Plataforma
 
-- PWA publicada en Vercel, instalable en la pantalla de inicio (Android: "Instalar app" en Chrome; iPhone: Compartir → "Agregar a inicio").
+- Dos páginas en el mismo proyecto de Vercel: **`/app.html`**, la app (PWA instalable: Android "Instalar app" en Chrome; iPhone Compartir → "Agregar a inicio"), y **`/`**, la landing para computador y proyector (§7).
+- El QR de la presentación apunta a `/app.html`.
 - Sin login. El catálogo global se lee de Supabase; la colección, los deseos y los ajustes viven en `localStorage` del teléfono.
 - Clima de Open-Meteo. Ubicación del dispositivo; si se rechaza el permiso, **Santiago** (−33.45, −70.66).
 
@@ -21,7 +22,7 @@ Una pantalla de inicio de celular falsa, con datos reales:
 - **Widget "Perfume de hoy"** en el centro (ver abajo).
 - Íconos de apps decorativos que no hacen nada (Cámara, Calendario, Mapas, Música, Correo, Fotos, Ajustes) y el ícono **mouillette**, que abre la app.
 - Tocar el widget o el ícono abre la app.
-- En escritorio todo se ve dentro de un marco de celular centrado.
+- Si se abre `/app.html` en un computador, todo se ve dentro de un marco de celular centrado. En celular, o con `embed=1`, ocupa toda la pantalla.
 
 ### Widget
 
@@ -35,10 +36,17 @@ Una pantalla de inicio de celular falsa, con datos reales:
 
 ## 2. Modo demo
 
-- Botón **"Modo demo"** debajo del celular simulado (en escritorio). En celular queda oculto: se activa tocando 5 veces el logo.
-- Al activarlo la pantalla mantiene la misma estructura; solo se agregan una fila de botones de escenarios, la etiqueta **DEMO** en la barra superior y el botón **"Salir de demo"**.
-- Cada escenario reemplaza hora, temperatura, humedad y situación (tabla en `docs/puntaje.md`).
-- Opcional: botón "Rotar escenarios" que los cambia solo cada 6 s.
+El modo demo se controla **por la URL**; no hay botón de demo dentro de la app. La landing lo usa para mostrar escenarios en vivo.
+
+| Parámetro | Valores | Efecto |
+|---|---|---|
+| `demo` | `1` a `4` | Usa el escenario N de `docs/puntaje.md` (hora, temperatura, humedad y situación) y **siempre la colección precargada**, sin tocar la colección guardada |
+| `vista` | `inicio` (por defecto), `parahoy`, `catalogo`, `detalle` | Pantalla con que abre. `detalle` usa además `&id=<id>` |
+| `embed` | `1` | Sin marco de celular: la app ocupa todo el iframe |
+
+- En demo, la barra superior muestra la etiqueta **DEMO**. Tocarla pasa al siguiente escenario (útil si se presenta desde el celular). Un enlace "Salir" quita los parámetros y vuelve a los datos reales.
+- La estructura de las pantallas no cambia en demo.
+- Ejemplos: `/app.html?demo=2&vista=parahoy&embed=1`, `/app.html?demo=1`.
 
 ## 3. Secciones de la app
 
@@ -70,15 +78,33 @@ La primera vez (sin datos en `localStorage`) la colección trae:
 
 | Familia | Color |
 |---|---|
-| Cítrica | `#E8C547` |
-| Frutal | `#E07A5F` |
-| Aromática/verde | `#7FA36B` |
-| Floral | `#D98BA6` |
-| Especiada | `#C8703A` |
-| Amaderada | `#8B6B4A` |
-| Oriental/ámbar | `#B5652B` |
-| Gourmand | `#8E5A7A` |
-| Fresca/limpia | `#6FB3B8` |
+| Cítrica | `#D8BE6A` |
+| Frutal | `#D49A86` |
+| Aromática/verde | `#93A887` |
+| Floral | `#D7A3B3` |
+| Especiada | `#C08A63` |
+| Amaderada | `#9A7C62` |
+| Oriental/ámbar | `#B7845C` |
+| Gourmand | `#9C7088` |
+| Fresca/limpia | `#8DB5B6` |
+
+## 7. Landing (`/`)
+
+Página para computador y proyector que explica la app y la muestra funcionando. Referencia visual: `docs/mockup/landing.html`. Mismo diseño y paleta que la app.
+
+| # | Sección | Contenido |
+|---|---|---|
+| 1 | Portada | Kicker "La tira para probar perfumes", título *Prueba tu día antes de perfumarte*, bajada, botones "Probar la demo" (baja a la sección 3) y "Abrir en tu celular" (`/app.html`), QR a `/app.html`. A la derecha, un marco de celular con `<iframe src="/app.html?demo=1&vista=inicio&embed=1">` y la tira de papel decorativa |
+| 2 | Cómo funciona | 3 tarjetas: Tu colección → Tu momento → Tu perfume de hoy (con los 3 niveles) |
+| 3 | Demo en vivo | A la izquierda los 4 escenarios como botones; al centro el celular con `<iframe src="/app.html?demo=N&vista=parahoy&embed=1">`; a la derecha el desglose T, F, S, I, P, H y el total del ganador, calculado con el mismo motor (`src/motor/`) |
+| 4 | El motor | Las 6 reglas en tarjetas y la fórmula `T + F + S + I + P − H`, con "De 0 a 100 · Ideal desde 75 · Bajo 40 no se muestra" |
+| 5 | Catálogo | Cifras (70 perfumes, 174 notas, 20 relaciones original–dupe, 11 situaciones) leídas de Supabase, vitrina de 6 frascos y los íconos de notas |
+| 6 | Cierre | "Llévala en tu bolsillo.", QR grande a `/app.html` y el stack (React + TypeScript, Supabase, Open-Meteo, PWA, Vercel) |
+
+- El QR se genera en el navegador con la URL real (`location.origin + '/app.html'`), con una librería pequeña como `qrcode`.
+- Menú superior con anclas a las secciones y botón "Abrir la app".
+- En pantallas angostas (celular) la landing se apila en una columna y muestra arriba un botón grande "Abrir mouillette".
+- Si falta tiempo, lo mínimo es la portada y la demo en vivo; las secciones 4 y 5 se pueden omitir.
 
 ## Fuera del MVP
 

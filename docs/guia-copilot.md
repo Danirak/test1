@@ -6,9 +6,10 @@ Guía para la persona (no para Copilot). Cada tarea tiene su prompt listo para c
 
 1. Clona el repo: `git clone https://github.com/Danirak/test1` y abre la carpeta en VS Code.
 2. En VS Code, abre el chat de Copilot (`Ctrl+Alt+I`) y elige el modo **Agent** y el modelo más capaz que tengas (por ejemplo, Claude Sonnet).
-3. Abre `docs/mockup/index.html` en el navegador: es cómo debe verse la app. La captura `docs/mockup/mockup.png` es la misma, como imagen.
-4. Crea `.env` copiando `.env.example` y completa las claves (Supabase → *Project Settings → API Keys*).
-5. Ten a mano la tabla de tiempos del documento del proyecto para anotar inicio y fin de cada tarea.
+3. Abre `docs/mockup/index.html` (la app) y `docs/mockup/landing.html` (la landing) en el navegador: es cómo debe verse todo. Las capturas `docs/mockup/mockup.png` y `landing.png` son lo mismo, como imagen.
+4. **Conecta el MCP de Supabase:** abre `.vscode/mcp.json` en VS Code, aprieta **Start** sobre el servidor `supabase` y autoriza con tu cuenta de Supabase en el navegador. En el chat, el ícono de herramientas debe mostrar las de Supabase.
+5. Crea `.env` copiando `.env.example` y completa las claves (Supabase → *Project Settings → API Keys*).
+6. Ten a mano la tabla de tiempos del documento del proyecto para anotar inicio y fin de cada tarea.
 
 ## Rutina para cada tarea
 
@@ -27,27 +28,32 @@ Guía para la persona (no para Copilot). Cada tarea tiene su prompt listo para c
 ```
 Lee #file:.github/copilot-instructions.md y #file:docs/tareas/01.md y haz la tarea 1 completa.
 El repo ya tiene archivos (docs, data, scripts, supabase, public/iconos, .github): no los borres ni los muevas.
-Usa como referencia visual #file:docs/mockup/index.html: copia sus variables de color, tipografías, radios y el marco de celular a src/styles.css.
+Son dos páginas (index.html = landing, app.html = app). Usa como referencia visual #file:docs/mockup/index.html: copia sus variables de color, tipografías y radios a src/styles/tokens.css, y su marco de celular para la app.
 Al final corre npm run build y muéstrame el resultado.
 ```
 
 Después, en Vercel: *Settings → Environment Variables* → agrega `VITE_SUPABASE_URL` y `VITE_SUPABASE_PUBLISHABLE_KEY`, y haz *Redeploy*.
 
-## Tarea 2 — Supabase (esta la haces tú, con ayuda de Copilot)
+## Tarea 2 — Supabase con el MCP
+
+Requiere el MCP conectado (paso 4 de "Antes de empezar") y el `.env` completo.
 
 ```
-Lee #file:docs/tareas/02.md y #file:docs/datos.md. Guíame para hacer la tarea 2:
-1) dime cómo aplicar #file:supabase/migrations/20261210000000_esquema.sql (lo pegaré en el SQL Editor de Supabase),
-2) corre node --env-file=.env scripts/seed.mjs y revisa que los conteos sean 70, 20 y 174,
-3) corre node --env-file=.env scripts/subir-imagenes.mjs con la carpeta de imágenes que te indique.
-No muestres ni copies el contenido de .env.
+Lee #file:docs/tareas/02.md, #file:docs/datos.md y la sección "Supabase: usar el MCP" de #file:.github/copilot-instructions.md.
+Haz la tarea 2 usando las herramientas del MCP de Supabase:
+1) list_tables, 2) apply_migration con #file:supabase/migrations/20261210000000_esquema.sql, 3) get_advisors de seguridad,
+4) corre en la terminal node --env-file=.env scripts/seed.mjs y luego scripts/subir-imagenes.mjs con la carpeta que te indique,
+5) verifica los conteos con execute_sql, 6) genera los tipos con generate_typescript_types en src/database.types.ts.
+No leas, muestres ni copies el contenido de .env.
 ```
+
+Cada vez que Copilot use una herramienta del MCP te pedirá permiso: revisa qué va a ejecutar y acepta.
 
 ## Tarea 3 — Capa de datos
 
 ```
 Lee #file:.github/copilot-instructions.md, #file:docs/tareas/03.md, #file:docs/datos.md y #file:supabase/migrations/20261210000000_esquema.sql.
-Haz la tarea 3. Los nombres de situaciones, familias y franjas deben ser idénticos a los de #file:data/perfumes.csv.
+Haz la tarea 3. Deriva Perfume y Nota de src/database.types.ts. Los nombres de situaciones, familias y franjas deben ser idénticos a los de #file:data/perfumes.csv.
 Deja en App.tsx un texto temporal "N perfumes cargados" para comprobar la conexión.
 ```
 
@@ -77,12 +83,23 @@ mismo fondo con degradados, reloj grande de peso fino, widget de vidrio con "PER
 Reutiliza las clases y medidas del mockup. Usa datos reales: useMomento(), la colección y topWidget().
 ```
 
-## Tarea 7 — Modo demo
+## Tarea 7 — Modo demo por URL
 
 ```
-Lee #file:docs/tareas/07.md y la tabla de escenarios de #file:docs/puntaje.md. Haz la tarea 7.
-Los botones de escenarios van debajo del celular como en el mockup (#file:docs/mockup/index.html, botón "Modo demo" y chips de escenarios), y la etiqueta DEMO en la barra superior como en la pieza 2.
-Comprueba que el escenario 1 muestre Acqua di Giò y Hawas Black y oculte Khamrah.
+Lee #file:docs/tareas/07.md, la §2 de #file:docs/producto.md y la tabla de escenarios de #file:docs/puntaje.md. Haz la tarea 7.
+El demo se controla solo con los parámetros demo, vista, id y embed; no agregues un botón de demo dentro de la app. La etiqueta DEMO va en la barra superior como en la pieza 2 de #file:docs/mockup/index.html.
+Comprueba que /app.html?demo=1&vista=parahoy muestre Acqua di Giò y Hawas Black y oculte Khamrah.
+```
+
+## Tarea 14 — Landing (hazla aquí, después de la 7)
+
+Adjunta la imagen `docs/mockup/landing.png`.
+
+```
+Lee #file:docs/tareas/14.md y la §7 de #file:docs/producto.md. Haz la tarea 14.
+La landing debe verse igual a #file:docs/mockup/landing.html y a la imagen adjunta: mismas secciones, textos, tipografías, colores y espaciados.
+Los celulares son iframes de /app.html con demo, vista y embed=1, y el desglose del puntaje usa src/motor/.
+Si falta tiempo, termina primero la portada y la demo en vivo.
 ```
 
 ## Tarea 8 — Mis perfumes y Para hoy
@@ -121,7 +138,7 @@ Lee #file:docs/tareas/11.md y haz la tarea 11, con el mismo estilo de chips y ta
 
 ```
 Lee #file:docs/tareas/12.md y haz la parte de código de la tarea 12 (manifest, íconos, meta tags).
-Crea el ícono como SVG (tira de papel en diagonal con punta dorada sobre #14110F, igual al ícono "mouillette" del mockup) y genera los PNG necesarios.
+Crea el ícono como SVG (tira de papel marfil en diagonal con punta champán #A47E58 sobre fondo ciruela #4F2B3C, igual al ícono "mouillette" del mockup) y genera los PNG necesarios. start_url es /app.html.
 Al final corre npm run build y npm test.
 ```
 

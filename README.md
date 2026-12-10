@@ -4,12 +4,16 @@
 
 PWA que recomienda qué perfume de tu colección usar ahora, según la hora, el clima real y la situación.
 
+- `/` — landing para computador y proyector, con la app funcionando dentro de un celular.
+- `/app.html` — la app (PWA instalable).
+
 - Producto: [`docs/producto.md`](docs/producto.md)
 - Regla de puntaje: [`docs/puntaje.md`](docs/puntaje.md)
 - Datos y Supabase: [`docs/datos.md`](docs/datos.md)
-- Mockup de referencia: [`docs/mockup/index.html`](docs/mockup/index.html)
+- Mockups de referencia: [app](docs/mockup/index.html) y [landing](docs/mockup/landing.html)
 - Tareas (copia de las issues): [`docs/tareas/`](docs/tareas)
 - Guía paso a paso con Copilot: [`docs/guia-copilot.md`](docs/guia-copilot.md)
+- MCP de Supabase para Copilot: [`.vscode/mcp.json`](.vscode/mcp.json)
 - Instrucciones para Copilot: [`.github/copilot-instructions.md`](.github/copilot-instructions.md)
 
 ## Puesta en marcha
