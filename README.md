@@ -7,6 +7,9 @@ PWA que recomienda qué perfume de tu colección usar ahora, según la hora, el 
 - Producto: [`docs/producto.md`](docs/producto.md)
 - Regla de puntaje: [`docs/puntaje.md`](docs/puntaje.md)
 - Datos y Supabase: [`docs/datos.md`](docs/datos.md)
+- Mockup de referencia: [`docs/mockup/index.html`](docs/mockup/index.html)
+- Tareas (copia de las issues): [`docs/tareas/`](docs/tareas)
+- Guía paso a paso con Copilot: [`docs/guia-copilot.md`](docs/guia-copilot.md)
 - Instrucciones para Copilot: [`.github/copilot-instructions.md`](.github/copilot-instructions.md)
 
 ## Puesta en marcha

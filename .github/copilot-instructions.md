@@ -52,6 +52,8 @@ data/                      CSV del catálogo y de notas
 
 ## Diseño
 
+**La referencia visual es `docs/mockup/index.html`** (captura en `docs/mockup/mockup.png`). Las pantallas deben verse como ese archivo: copia sus variables de color, tipografías, radios, espaciados y estructura. Si una tarea no dice cómo se ve algo, sigue el mockup.
+
 Elegante y sobrio. Fondo oscuro cálido (`#14110F`), texto crema (`#F3EDE4`), acento dorado (`#D9B26F`, el mismo de los íconos). Nombres de perfume en serif; el resto en sans-serif del sistema. Bordes redondeados y mucho aire. En escritorio, la app se ve dentro de un marco de celular centrado; en celular ocupa toda la pantalla.
 
 ## Cómo trabajar
