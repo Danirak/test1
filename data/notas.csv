@@ -1,0 +1,175 @@
+nota,grupo,icono
+Notas marinas,Acuático,acuatico
+Calone,Acuático,acuatico
+Notas acuosas,Acuático,acuatico
+Notas acuáticas,Acuático,acuatico
+Notas solares,Acuático,acuatico
+Sal,Acuático,acuatico
+Incienso,Ahumado,ahumado
+Gamuza,Ahumado,ahumado
+Hojas de tabaco,Ahumado,ahumado
+Tabaco,Ahumado,ahumado
+Cuero,Ahumado,ahumado
+Flor de tabaco,Ahumado,ahumado
+Hoja de tabaco,Ahumado,ahumado
+Olíbano,Ahumado,ahumado
+Té negro,Ahumado,ahumado
+Té rooibos,Ahumado,ahumado
+Almizcle,Almizcle,almizcle
+Almizcle blanco,Almizcle,almizcle
+Hedione,Almizcle,almizcle
+Mahonial,Almizcle,almizcle
+Heliotropo,Almizcle,almizcle
+Notas atalcadas,Almizcle,almizcle
+Bergamota,Cítrico,citrico
+Lima,Cítrico,citrico
+Mandarina,Cítrico,citrico
+Pomelo,Cítrico,citrico
+Limón,Cítrico,citrico
+Naranja,Cítrico,citrico
+Neroli,Cítrico,citrico
+Chinotto,Cítrico,citrico
+Cidra,Cítrico,citrico
+Cítricos,Cítrico,citrico
+Naranja amarga,Cítrico,citrico
+Canela,Especia cálida,especia-calida
+Cardamomo,Especia cálida,especia-calida
+Nuez moscada,Especia cálida,especia-calida
+Azafrán,Especia cálida,especia-calida
+Anís estrellado,Especia cálida,especia-calida
+Anís,Especia cálida,especia-calida
+Clavo,Especia cálida,especia-calida
+Cúrcuma,Especia cálida,especia-calida
+Especias,Especia cálida,especia-calida
+Notas especiadas,Especia cálida,especia-calida
+Pimienta de Madagascar,Especia cálida,especia-calida
+Jengibre,Especia fresca,especia-fresca
+Pimienta rosa,Especia fresca,especia-fresca
+Pimienta negra,Especia fresca,especia-fresca
+Pimienta,Especia fresca,especia-fresca
+Pimienta de Sichuan,Especia fresca,especia-fresca
+Pimienta timur,Especia fresca,especia-fresca
+Jazmín,Flor blanca,flor-blanca
+Azahar,Flor blanca,flor-blanca
+Flores blancas,Flor blanca,flor-blanca
+Gardenia,Flor blanca,flor-blanca
+Jazmín sambac,Flor blanca,flor-blanca
+Magnolia,Flor blanca,flor-blanca
+Muguete,Flor blanca,flor-blanca
+Nardo,Flor blanca,flor-blanca
+Orquídea,Flor blanca,flor-blanca
+Iris,Floral,floral
+Violeta,Floral,floral
+Rosa,Floral,floral
+Fresia,Floral,floral
+Hibisco,Floral,floral
+Raíz de iris,Floral,floral
+Manzana,Fruta,fruta
+Ciruela,Fruta,fruta
+Grosella negra,Fruta,fruta
+Pera,Fruta,fruta
+Durazno,Fruta,fruta
+Dátiles,Fruta,fruta
+Frambuesa,Fruta,fruta
+Frutas,Fruta,fruta
+Frutas confitadas,Fruta,fruta
+Frutos rojos,Fruta,fruta
+Higo,Fruta,fruta
+Manzana verde,Fruta,fruta
+Melón,Fruta,fruta
+Ciruela Mirabel,Fruta,fruta
+Praliné,Gourmand,gourmand
+Caramelo,Gourmand,gourmand
+Miel,Gourmand,gourmand
+Cacao,Gourmand,gourmand
+Azúcar,Gourmand,gourmand
+Café,Gourmand,gourmand
+Acorde gourmand,Gourmand,gourmand
+Almendra caramelizada,Gourmand,gourmand
+Almendras caramelizadas,Gourmand,gourmand
+Castaña,Gourmand,gourmand
+Caña de azúcar,Gourmand,gourmand
+Crème brûlée,Gourmand,gourmand
+Frutos secos,Gourmand,gourmand
+Leche,Gourmand,gourmand
+Regaliz,Gourmand,gourmand
+Tofe,Gourmand,gourmand
+Toffee,Gourmand,gourmand
+Lavanda,Lavanda,lavanda
+Salvia,Lavanda,lavanda
+Geranio,Lavanda,lavanda
+Romero,Lavanda,lavanda
+Albahaca,Lavanda,lavanda
+Enebro,Lavanda,lavanda
+Salvia esclarea,Lavanda,lavanda
+Bayas de enebro,Lavanda,lavanda
+Laurel,Lavanda,lavanda
+Tomillo,Lavanda,lavanda
+Verbena,Lavanda,lavanda
+Davana,Lavanda,lavanda
+Coñac,Licor,licor
+Ron,Licor,licor
+Licor de ciruela,Licor,licor
+Cedro,Madera,madera
+Sándalo,Madera,madera
+Notas amaderadas,Madera,madera
+Vetiver,Madera,madera
+Akigalawood,Madera,madera
+Abedul,Madera,madera
+Guayaco,Madera,madera
+Madera de gaiac,Madera,madera
+Madera de oud,Madera,madera
+Madera flotante,Madera,madera
+Palo santo,Madera,madera
+Cipriol,Madera,madera
+Ciprés,Madera,madera
+Georgywood,Madera,madera
+Madera de guayaco,Madera,madera
+Maderas blancas,Madera,madera
+Maderas secas,Madera,madera
+Oud,Madera,madera
+Pepperwood,Madera,madera
+Roble,Madera,madera
+Pachulí,Tierra,tierra
+Musgo de roble,Tierra,tierra
+Sílex,Tierra,tierra
+Piña,Tropical,tropical
+Mango,Tropical,tropical
+Coco,Tropical,tropical
+Frutas tropicales,Tropical,tropical
+Leche de coco,Tropical,tropical
+Frangipani,Tropical,tropical
+Maracuyá,Tropical,tropical
+Pitahaya,Tropical,tropical
+Vainilla,Vainilla,vainilla
+Haba tonka,Vainilla,vainilla
+Benjuí,Vainilla,vainilla
+Vainilla Bourbon,Vainilla,vainilla
+Cumarina,Vainilla,vainilla
+Absoluto de vainilla,Vainilla,vainilla
+Benjuí de Siam,Vainilla,vainilla
+Bálsamo de Perú,Vainilla,vainilla
+Caviar de vainilla,Vainilla,vainilla
+Estoraque,Vainilla,vainilla
+Vaina de vainilla,Vainilla,vainilla
+Vainilla de Madagascar,Vainilla,vainilla
+Menta,Verde,verde
+Notas verdes,Verde,verde
+Cilantro,Verde,verde
+Ruibarbo,Verde,verde
+Tagete,Verde,verde
+Ámbar,Ámbar,ambar
+Ambroxan,Ámbar,ambar
+Ámbar gris,Ámbar,ambar
+Amberwood,Ámbar,ambar
+Ambrofix,Ámbar,ambar
+Cashmeran,Ámbar,ambar
+Elemí,Ámbar,ambar
+Labdano,Ámbar,ambar
+Ládano,Ámbar,ambar
+Ambreta,Ámbar,ambar
+Cachemira,Ámbar,ambar
+Labdano español,Ámbar,ambar
+Mirra,Ámbar,ambar
+Notas orientales,Ámbar,ambar
+Resina de abeto,Ámbar,ambar
